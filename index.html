@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Invaders Pro 🚀</title>
+  <meta name="description" content="משחק ירי חלל מבוסס דפדפן בסגנון Space Invaders עם גרפיקה מותאמת אישית" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SCREENS ===== -->
+
+  <!-- Main Menu -->
+  <div id="screen-menu" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-glow"></div>
+        <h1 class="game-title">SPACE<br/><span>INVADERS</span><br/><small>PRO</small></h1>
+      </div>
+      <div class="menu-ship-preview">
+        <svg viewBox="0 0 80 80" width="80" height="80" id="preview-ship"></svg>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn btn-primary pulse-btn" id="btn-start">🚀 התחל משחק</button>
+        <button class="btn btn-secondary" id="btn-settings">⚙️ הגדרות</button>
+        <button class="btn btn-secondary" id="btn-scores">🏆 שיאים</button>
+      </div>
+      <div class="version-tag">v1.0 | HTML5 Canvas</div>
+    </div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="screen-settings" class="screen">
+    <div class="stars-bg"></div>
+    <div class="panel">
+      <h2 class="panel-title">⚙️ הגדרות</h2>
+      <div class="setting-row">
+        <label>רמת קושי</label>
+        <div class="btn-group">
+          <button class="btn btn-sm diff-btn active" data-diff="easy">קל</button>
+          <button class="btn btn-sm diff-btn" data-diff="normal">בינוני</button>
+          <button class="btn btn-sm diff-btn" data-diff="hard">קשה</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label>מוזיקה</label>
+        <input type="range" id="vol-music" min="0" max="100" value="60" class="slider" />
+      </div>
+      <div class="setting-row">
+        <label>אפקטי קול</label>
+        <input type="range" id="vol-sfx" min="0" max="100" value="80" class="slider" />
+      </div>
+      <button class="btn btn-primary mt-2" id="btn-back-settings">חזור</button>
+    </div>
+  </div>
+
+  <!-- High Scores Screen -->
+  <div id="screen-scores" class="screen">
+    <div class="stars-bg"></div>
+    <div class="panel">
+      <h2 class="panel-title">🏆 טבלת שיאים</h2>
+      <ol class="scores-list" id="scores-list"></ol>
+      <button class="btn btn-primary mt-2" id="btn-back-scores">חזור</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="screen-game" class="screen">
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <span class="hud-label">ניקוד</span>
+        <span class="hud-value" id="hud-score">0</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-label">גל</span>
+        <span class="hud-value" id="hud-wave">1</span>
+        <span class="hud-sep">|</span>
+        <span id="hud-powerup" class="powerup-indicator hidden"></span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-label">שיא</span>
+        <span class="hud-value" id="hud-hi">0</span>
+        <div class="lives-row" id="hud-lives"></div>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <!-- Pause overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 class="panel-title">⏸ השהיה</h2>
+        <button class="btn btn-primary" id="btn-resume">המשך</button>
+        <button class="btn btn-secondary" id="btn-quit">יציאה לתפריט</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="screen-gameover" class="screen">
+    <div class="stars-bg"></div>
+    <div class="panel gameover-panel">
+      <div class="gameover-title" id="gameover-title">GAME OVER</div>
+      <div class="gameover-score">
+        <span>ניקוד סופי:</span>
+        <span class="score-big" id="gameover-score">0</span>
+      </div>
+      <div class="gameover-score">
+        <span>שיא אישי:</span>
+        <span class="score-big accent" id="gameover-hi">0</span>
+      </div>
+      <div class="name-input-row" id="name-input-row">
+        <input type="text" id="player-name" maxlength="12" placeholder="הכנס שם..." class="name-input" />
+        <button class="btn btn-primary" id="btn-save-score">💾 שמור</button>
+      </div>
+      <div class="gameover-buttons">
+        <button class="btn btn-primary pulse-btn" id="btn-play-again">🔄 שחק שוב</button>
+        <button class="btn btn-secondary" id="btn-main-menu">🏠 תפריט ראשי</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave Banner (overlay) -->
+  <div id="wave-banner" class="wave-banner hidden">
+    <span id="wave-banner-text">גל 1</span>
+  </div>
+
+  <!-- Boss Banner -->
+  <div id="boss-banner" class="boss-banner hidden">
+    <span>⚠️ בוס מתקרב! ⚠️</span>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
